@@ -1,0 +1,10 @@
+Mini Bank Statement
+
+ID    Owner                  Balance
+A101  Maya Ortiz             1250.00
+A102  Jordan Kim              740.50
+
+  #  ID    Type                Amount     Balance
+  1  A102  Deposit             340.00      740.50
+
+Transactions: 1
