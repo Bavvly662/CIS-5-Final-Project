@@ -75,12 +75,139 @@ Example write-up:
 ```
 This program reads three names and scores, prints a table that lines up, and writes the same table to a file. setw and left/right set the columns. A struct holds each row. A pointer is used to update a count. I used getline so a name can have a space.
 ```
+real session:
+```
+=== Mini Bank ===
 
+1  Show accounts
+2  Open account
+3  Deposit
+4  Withdraw
+5  Transfer
+6  Show history
+Q  Save statement and quit
+Choice: 1
+
+ID    Owner                  Balance
+------------------------------------
+A101  Maya Ortiz             1250.00
+A102  Jordan Kim              400.50
+------------------------------------
+Total held                   1650.50
+
+1  Show accounts
+2  Open account
+3  Deposit
+4  Withdraw
+5  Transfer
+6  Show history
+Q  Save statement and quit
+Choice: 2
+
+Owner name: ada lee
+Opening deposit: $50
+Opened A103 for ada lee.
+
+1  Show accounts
+2  Open account
+3  Deposit
+4  Withdraw
+5  Transfer
+6  Show history
+Q  Save statement and quit
+Choice: 3
+
+Account ID: a101
+Deposit amount: $25.5
+New balance for A101: $1275.50
+
+1  Show accounts
+2  Open account
+3  Deposit
+4  Withdraw
+5  Transfer
+6  Show history
+Q  Save statement and quit
+Choice: 4
+
+Account ID: a102
+Withdraw amount: $999
+Insufficient funds in A102.
+
+1  Show accounts
+2  Open account
+3  Deposit
+4  Withdraw
+5  Transfer
+6  Show history
+Q  Save statement and quit
+Choice: 5
+
+From account ID: a101
+To account ID: a103
+Transfer amount: $200
+Moved $200.00 from A101 to A103.
+
+1  Show accounts
+2  Open account
+3  Deposit
+4  Withdraw
+5  Transfer
+6  Show history
+Q  Save statement and quit
+Choice: 3
+
+Account ID: a102
+Deposit amount: $abc
+Enter an amount from 0.01 to 10000.00.
+Deposit amount: $10
+New balance for A102: $410.50
+
+1  Show accounts
+2  Open account
+3  Deposit
+4  Withdraw
+5  Transfer
+6  Show history
+Q  Save statement and quit
+Choice: 6
+
+  #  ID    Type                Amount     Balance
+-------------------------------------------------
+  1  A103  Open                 50.00       50.00
+  2  A101  Deposit              25.50     1275.50
+  3  A101  Transfer out        200.00     1075.50
+  4  A103  Transfer in         200.00      250.00
+  5  A102  Deposit              10.00      410.50
+
+1  Show accounts
+2  Open account
+3  Deposit
+4  Withdraw
+5  Transfer
+6  Show history
+Q  Save statement and quit
+Choice: q
+
+
+ID    Owner                  Balance
+------------------------------------
+A101  Maya Ortiz             1075.50
+A102  Jordan Kim              410.50
+A103  ada lee                 250.00
+------------------------------------
+Total held                   1736.00
+Wrote statement.txt
+```
+Real write up
+```
+This program is a Mini Bank. It starts with two accounts and shows a menu where you can open an account to deposit, withdraw, transfer, and see history. A struct holds each account and transaction and they are stored in arrays. findAccount returns a pointer to the account you type in and deposit and withdraw take a reference so they change the real balance instead of a copy. I used getline for all input so names can have spaces, and cctype to check amounts and make "a101" match "A101". setw with left and right lines up the tables, and fstream saves a statement to statement.txt when you quit. I stored money as cents in an int so the math is always exact.
+```
 ## Demo Video
 
 Record a short video in which you show your editor or Codespaces, scroll through your source code, and run the program. Host the video on Google Drive or YouTube, and set the sharing permissions so that the instructor can view it. Paste the link in the space below.
 
-**Demo video link:** _add your link here_
+**Demo video link:** https://drive.google.com/file/d/1CXKtRLv6acZIFbZkt6liqJyUQvm7xOef/view?usp=sharing 
 
 ## Submission
 
